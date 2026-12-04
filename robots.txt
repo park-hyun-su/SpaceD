@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.spacedpt.com/sitemap.xml
+#DaumWebMasterTool:2d6c54d1b248616129a9358e6d5f835d531a5e0d1b2e6daebcb76bd573122483:SW9oqcv3g1LQIEecpRUWjQ==
