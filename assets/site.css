@@ -1,0 +1,173 @@
+/* SpaceD site-wide refinements. Loaded last on every page (after the page styles and detail.css). */
+
+:root{
+  --brand:#db0b28;            /* the red orbit in the logo */
+  --accent:#f6f7f4;
+  --muted:#a3adb5;
+  --line:rgba(255,255,255,.14);
+  --soft:#cbd9e0;
+  --text-2:#b9c2c8;           /* secondary text on dark */
+  --text-2-paper:#4c575d;     /* secondary text on paper */
+}
+::selection{background:var(--brand);color:#fff}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.platform :focus-visible,.evidence :focus-visible,.band.paper :focus-visible{outline-color:#151a1e}
+
+/* ---------- type ---------- */
+p{line-height:1.7}
+:root:root :is(h2,h3,h4,h5){letter-spacing:-.022em;font-weight:600}
+:root:root .hero h1{letter-spacing:-.035em}
+:root:root .hero h2{letter-spacing:-.02em;font-weight:500}
+:root:root .contact h2,:root:root .cta-band h2{letter-spacing:-.03em;font-weight:600}
+:root:root :is(.card strong,.quote strong,.mission-card strong,.stack-card strong,.strip b){letter-spacing:-.02em;font-weight:600}
+:root:root .explore-name{letter-spacing:-.02em;font-weight:500}
+:root:root .specs dd{letter-spacing:-.02em;font-weight:500}
+:root:root .core{letter-spacing:-.02em}
+
+/* labels that were set in a monospace face */
+body .mono,body .eyebrow,body .lang-toggle,body .log-tab small,body .tab small,body .core small,body .node small{font-family:inherit;letter-spacing:0;text-transform:none}
+body .tag{display:none}
+
+/* ---------- colour: neutral text, red only for the active line ---------- */
+:root:root .hero h1 .accent{color:var(--soft)}
+body .contact h2 span{color:#8e9aa3}
+body .person h3 span,body .advisor h4 span{color:#8e9aa3}
+body .person-role{color:#aab5bd}
+body .kim-log .log-tag,body .log-tag{color:#aab5bd}
+body .explore-arrow{color:#f6f7f4}
+body .log-main h3 a:hover,body .kim-log .log-main h3 a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+body .kim-log-row:hover span{color:#fff}
+body .nav a:after{background:var(--brand);height:2px}
+body .subnav a[aria-current="page"]{border-bottom:2px solid var(--brand)}
+html[lang="ko"] body .lang-toggle .ko,html[lang="en"] body .lang-toggle .en{color:#fff}
+body .nav .nav-mobile-contact{color:#fff}
+body .engineering summary:after,body .advisor summary:after{color:#aab5bd}
+body .card.hl{border-top:1px solid var(--line)}
+body .band.paper .card.hl{border-top:1px solid #bfc5c3}
+body .core{border-color:#ffffff55}
+
+/* paper sections */
+body .tab[aria-selected="true"]{border-bottom-color:var(--brand);color:#151a1e}
+body .status{background:none;padding:0;color:#5b666c;margin-bottom:14px}
+body .mou{color:#5b666c}
+body .platform .section-heading p,body .evidence .section-heading p,body .band.paper .section-head p{color:var(--text-2-paper)}
+body .product-panel p,body .partner-card-copy p,body .band.paper .card p,body .band.paper .quote p{color:var(--text-2-paper)}
+body .specs dt,body .render-caption{color:#5b666c}
+body .spec-note{color:#5b666c!important}
+
+/* ---------- ornaments removed ---------- */
+.hero:has(.hero-grid):before,.cta-band:before,.contact:before{display:none}
+:root:root.js-motion .reveal{opacity:1;transform:none;transition:none}
+body .button:hover{transform:none}
+body .log-row:hover,body .kim-log .log-row:hover{transform:none}
+body .explore-row:hover{padding-left:0;background:none}
+body .explore-row:hover .explore-desc{color:#f6f7f4}
+body .explore-row .explore-arrow{transition:transform .2s}
+body .explore-row:hover .explore-arrow{transform:translateX(4px)}
+
+/* ---------- controls ---------- */
+body .button{border-radius:4px;justify-content:center;gap:10px;font-weight:500}
+body .button:after{content:none}
+body .nav-contact,body .lang-toggle,body .menu-button,body .log-tab,body .dropdown{border-radius:4px}
+body .nav-contact{gap:8px}
+body .log-row,body .kim-log .log-row{border-radius:6px}
+body .log-tab[aria-selected="true"] small{color:#4c575d}
+
+/* team members without a portrait */
+.person-initials{display:flex;align-items:center;justify-content:center;background:#10161b}
+.person-initials span{font-size:64px;font-weight:600;letter-spacing:.02em;color:#3b4850}
+
+/* ---------- desktop sizes (phone sizes are set by the page's own mobile rules) ---------- */
+@media(min-width:761px){
+  body .nav,body .nav a,body .nav-drop{font-size:15px}
+  body .nav .dropdown a{font-size:14px}
+  body .nav-contact{font-size:14px;padding:12px 18px}
+  body .lang-toggle{font-size:13px}
+  body .subnav{font-size:14px}
+
+  body .button{font-size:15px;padding:16px 26px}
+  body .text-link{font-size:15px;gap:10px}
+
+  /* home hero */
+  body .hero-content p{font-size:17px;max-width:470px;color:#c5ced4}
+  body .hero-bottom{font-size:12px}
+  body .hero-caption span,body .hero-caption{font-size:12px}
+  body .hero-caption{max-width:none}
+  body .hero-bottom .down .mono{font-size:13px}
+
+  /* section intros */
+  body .section-heading p,body .section-head p{font-size:16px;max-width:420px}
+  body .overview h2{font-size:clamp(30px,3.2vw,48px)}
+  body .overview p{font-size:16px}
+  body .overview-copy p:first-child{font-size:18px;line-height:1.7;color:var(--text-2)}
+  body .capability h3{font-size:26px}
+  body .capability p{font-size:15px;color:var(--text-2)}
+
+  /* satellite */
+  body .tab{font-size:16px}
+  body .product-panel p{font-size:16px}
+  body .status{font-size:13px}
+  body .specs dt{font-size:13px}
+  body .specs dd small{font-size:13px}
+  body .spec-note{font-size:13px!important}
+  body .render-caption{font-size:13px}
+
+  /* data flow */
+  body .flow-row h3{font-size:21px}
+  body .flow-row p{font-size:15px;max-width:460px;color:var(--text-2)}
+
+  /* design software */
+  body .engineering h2{font-size:clamp(32px,3.2vw,48px);line-height:1.25}
+  body .engineering .lede{font-size:16px;max-width:460px;color:var(--text-2)}
+  body .engineering details{max-width:460px}
+  body .engineering summary{font-size:16px}
+  body .engineering details p{font-size:15px;color:var(--text-2)}
+
+  /* partners */
+  body .partner-card-copy p{font-size:16px}
+  body .mou{font-size:13px}
+
+  /* people */
+  body .person-role{font-size:15px}
+  body .person-affil{font-size:15px}
+  body .person-bio{font-size:17px}
+  body .person-facts h4{font-size:15px}
+  body .person-facts li{font-size:15px;color:var(--text-2)}
+  body .advisors-head p{font-size:16px}
+  body .advisor .person-role{font-size:14px}
+  body .advisor-title{font-size:14px}
+  body .advisor-bio{font-size:14.5px;color:var(--text-2)}
+  body .advisor-facts h5{font-size:14px}
+  body .advisor-facts li{font-size:14px;color:var(--text-2)}
+  body .kim-log-head h4{font-size:20px}
+  body .log-tag,body .kim-log .log-tag{font-size:13px}
+  body .log-meta,body .kim-log .log-meta{font-size:13px}
+  body .log-main p,body .kim-log .log-main p{font-size:14.5px;color:var(--text-2)}
+  body .log-src,body .kim-log .log-src{font-size:13px;color:#8e9aa3}
+  body .log-tab{font-size:14px;padding:10px 16px}
+  body .log-tab small{font-size:12px}
+
+  /* explore, contact, footer */
+  body .explore-name{font-size:24px}
+  body .explore-desc{font-size:16px;color:var(--text-2)}
+  body .contact p{font-size:17px;max-width:560px;color:var(--text-2)}
+  footer{font-size:13px;line-height:1.8}
+
+  /* detail pages */
+  body .lead{font-size:17px;max-width:600px;color:#c5ced4}
+  body .mission-card p,body .strip p,body .stack-card p{font-size:15px;color:var(--text-2)}
+  body .card strong{font-size:22px}
+  body .card p,body .quote p{font-size:15.5px}
+  body .band:not(.paper) .card p,body .band:not(.paper) .quote p{color:var(--text-2)}
+  body .stack-card strong{font-size:19px}
+  body .node{font-size:14px}
+  body .core small,body .node small{font-size:12px}
+  body .media-caption{font-size:12px}
+}
+@media(min-width:761px){
+  body .internal-note{font-size:13px}
+}
+@media(max-width:760px){
+  :root:root .hero h1{letter-spacing:-.045em}
+  .person-initials{display:none}
+}
