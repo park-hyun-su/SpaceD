@@ -13,13 +13,23 @@
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:0.25rem}
 .platform :focus-visible,.evidence :focus-visible,.band.paper :focus-visible{outline-color:#151a1e}
 
+/* ---------- typeface: Paperlogy (the same family as the company IR deck) ---------- */
+@font-face{font-family:"Paperlogy";font-weight:200;font-style:normal;font-display:swap;src:local("Paperlogy 2 ExtraLight"),url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-2ExtraLight.woff2") format("woff2")}
+@font-face{font-family:"Paperlogy";font-weight:300;font-style:normal;font-display:swap;src:local("Paperlogy 3 Light"),url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-3Light.woff2") format("woff2")}
+@font-face{font-family:"Paperlogy";font-weight:400;font-style:normal;font-display:swap;src:local("Paperlogy 4 Regular"),url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2") format("woff2")}
+@font-face{font-family:"Paperlogy";font-weight:500;font-style:normal;font-display:swap;src:local("Paperlogy 5 Medium"),url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2") format("woff2")}
+@font-face{font-family:"Paperlogy";font-weight:600;font-style:normal;font-display:swap;src:local("Paperlogy 6 SemiBold"),url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2") format("woff2")}
+:root:root :is(body,button,input,select,textarea){font-family:"Paperlogy","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Noto Sans KR","Malgun Gothic",sans-serif}
+.person-initials span{font-weight:300}
+
 /* ---------- type ---------- */
 p{line-height:1.7}
-:root:root :is(h2,h3,h4,h5){letter-spacing:-.022em;font-weight:600}
-:root:root .hero h1{letter-spacing:-.035em}
-:root:root .hero h2{letter-spacing:-.02em;font-weight:500}
-:root:root .contact h2,:root:root .cta-band h2{letter-spacing:-.03em;font-weight:600}
-:root:root :is(.card strong,.quote strong,.mission-card strong,.stack-card strong,.strip b){letter-spacing:-.02em;font-weight:600}
+:root:root h2{letter-spacing:-.025em;font-weight:400}
+:root:root :is(h3,h4,h5){letter-spacing:-.015em;font-weight:500}
+:root:root .hero h1{letter-spacing:-.035em;font-weight:300}
+:root:root .hero h2{letter-spacing:-.02em;font-weight:400}
+:root:root .contact h2,:root:root .cta-band h2{letter-spacing:-.03em;font-weight:300}
+:root:root :is(.card strong,.quote strong,.mission-card strong,.stack-card strong,.strip b){letter-spacing:-.015em;font-weight:500}
 :root:root .explore-name{letter-spacing:-.02em;font-weight:500}
 :root:root .specs dd{letter-spacing:-.02em;font-weight:500}
 :root:root .core{letter-spacing:-.02em}
@@ -179,10 +189,16 @@ body .log-tab[aria-selected="true"] small{color:#4c575d}
 /* ---------- proportional scale ----------
    All lengths are in rem. On desktop the root size follows the window width
    (16px at a 1440px-wide window), so position and size keep the same proportion
-   on any monitor. Phones keep the fixed 16px base. */
+   on any monitor, and phones do the same against a 390px-wide screen. */
 @media(min-width:761px){
-  html{font-size:clamp(15px,1.1111vw,40px)}
-  body .hero-content h1{font-size:7.8vw}
+  /* monitors: 16px at 1440 wide; on short, wide windows the height limits the scale so the hero still fits */
+  html{font-size:max(14.2px,min(1.1111vw,2.5svh))}
+  body .hero-content h1{font-size:7rem}
+  body .hero:has(.hero-content){max-height:62.5vw}
+}
+@media(max-width:760px){
+  /* phones: 16px at 390 wide, the same proportion on every phone */
+  html{font-size:4.1026vw}
 }
 
 /* hero: scroll cue at the bottom right, credit at the bottom left */
@@ -191,4 +207,13 @@ body .hero-caption{text-align:left}
 @media(min-width:761px){
   /* the hero always ends at the bottom of the window, so the scroll cue stays in view */
   body .hero:has(.hero-content){min-height:38rem}
+}
+@media(min-width:761px){
+  body .hero-content h1{line-height:1.04}
+}
+@media(max-width:760px){
+  /* Paperlogy runs wider than the previous face: keep the phone hero title on two lines */
+  body .hero-content h1{font-size:3.1rem;line-height:1.05}
+  body .hero-content h2{font-size:1.15rem}
+  body .overview h2{font-size:1.75rem}
 }
