@@ -14,11 +14,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ff
 .platform :focus-visible,.evidence :focus-visible,.band.paper :focus-visible{outline-color:#151a1e}
 
 /* ---------- typeface: Paperlogy (the same family as the company IR deck) ---------- */
-@font-face{font-family:"Paperlogy";font-weight:200;font-style:normal;font-display:swap;src:local("Paperlogy 2 ExtraLight"),url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-2ExtraLight.woff2") format("woff2")}
-@font-face{font-family:"Paperlogy";font-weight:300;font-style:normal;font-display:swap;src:local("Paperlogy 3 Light"),url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-3Light.woff2") format("woff2")}
-@font-face{font-family:"Paperlogy";font-weight:400;font-style:normal;font-display:swap;src:local("Paperlogy 4 Regular"),url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2") format("woff2")}
-@font-face{font-family:"Paperlogy";font-weight:500;font-style:normal;font-display:swap;src:local("Paperlogy 5 Medium"),url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2") format("woff2")}
-@font-face{font-family:"Paperlogy";font-weight:600;font-style:normal;font-display:swap;src:local("Paperlogy 6 SemiBold"),url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2") format("woff2")}
+@font-face{font-family:"Paperlogy";font-weight:300;font-style:normal;font-display:swap;src:local("Paperlogy 3 Light"),url("/assets/fonts/paperlogy-300.woff2") format("woff2")}
+@font-face{font-family:"Paperlogy";font-weight:400;font-style:normal;font-display:swap;src:local("Paperlogy 4 Regular"),url("/assets/fonts/paperlogy-400.woff2") format("woff2")}
+@font-face{font-family:"Paperlogy";font-weight:500;font-style:normal;font-display:swap;src:local("Paperlogy 5 Medium"),url("/assets/fonts/paperlogy-500.woff2") format("woff2")}
+@font-face{font-family:"Paperlogy";font-weight:600;font-style:normal;font-display:swap;src:local("Paperlogy 6 SemiBold"),url("/assets/fonts/paperlogy-600.woff2") format("woff2")}
 :root:root :is(body,button,input,select,textarea){font-family:"Paperlogy","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Noto Sans KR","Malgun Gothic",sans-serif}
 .person-initials span{font-weight:300}
 
@@ -217,3 +216,16 @@ body .hero-caption{text-align:left}
   body .hero-content h2{font-size:1.15rem}
   body .overview h2{font-size:1.75rem}
 }
+
+/* ---------- Page visuals on the detail pages ---------- */
+body .band.visual{padding:0 0 4.5rem;border:0;background:none}
+body .page-visual{margin:0}
+body .page-visual img{display:block;width:100%;height:auto;border-radius:4px}
+body .page-visual.diagram img{border:1px solid var(--line)}
+body .page-visual figcaption{margin-top:.8rem;font-size:.82rem;line-height:1.6;color:var(--muted);max-width:52rem}
+@media(max-width:760px){body .band.visual{padding-bottom:2.5rem}}
+
+/* ---------- Contact: address shown as text under the button ---------- */
+body .contact-mail{margin:1.1rem 0 0;font-size:1rem}
+body .contact-mail a{color:inherit;border-bottom:1px solid var(--line);padding-bottom:.15rem}
+body .contact-mail a:hover{border-bottom-color:var(--brand)}
