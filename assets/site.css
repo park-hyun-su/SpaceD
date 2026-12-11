@@ -10,7 +10,7 @@
   --text-2-paper:#4c575d;     /* secondary text on paper */
 }
 ::selection{background:var(--brand);color:#fff}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:0.25rem}
 .platform :focus-visible,.evidence :focus-visible,.band.paper :focus-visible{outline-color:#151a1e}
 
 /* ---------- type ---------- */
@@ -35,7 +35,7 @@ body .person h3 span,body .advisor h4 span{color:#8e9aa3}
 body .person-role{color:#aab5bd}
 body .kim-log .log-tag,body .log-tag{color:#aab5bd}
 body .explore-arrow{color:#f6f7f4}
-body .log-main h3 a:hover,body .kim-log .log-main h3 a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+body .log-main h3 a:hover,body .kim-log .log-main h3 a:hover{color:#fff;text-decoration:underline;text-underline-offset:0.25rem;text-decoration-thickness:1px}
 body .kim-log-row:hover span{color:#fff}
 body .nav a:after{background:var(--brand);height:2px}
 body .subnav a[aria-current="page"]{border-bottom:2px solid var(--brand)}
@@ -48,7 +48,7 @@ body .core{border-color:#ffffff55}
 
 /* paper sections */
 body .tab[aria-selected="true"]{border-bottom-color:var(--brand);color:#151a1e}
-body .status{background:none;padding:0;color:#5b666c;margin-bottom:14px}
+body .status{background:none;padding:0;color:#5b666c;margin-bottom:0.875rem}
 body .mou{color:#5b666c}
 body .platform .section-heading p,body .evidence .section-heading p,body .band.paper .section-head p{color:var(--text-2-paper)}
 body .product-panel p,body .partner-card-copy p,body .band.paper .card p,body .band.paper .quote p{color:var(--text-2-paper)}
@@ -63,109 +63,109 @@ body .log-row:hover,body .kim-log .log-row:hover{transform:none}
 body .explore-row:hover{padding-left:0;background:none}
 body .explore-row:hover .explore-desc{color:#f6f7f4}
 body .explore-row .explore-arrow{transition:transform .2s}
-body .explore-row:hover .explore-arrow{transform:translateX(4px)}
+body .explore-row:hover .explore-arrow{transform:translateX(0.25rem)}
 
 /* ---------- controls ---------- */
-body .button{border-radius:4px;justify-content:center;gap:10px;font-weight:500}
+body .button{border-radius:0.25rem;justify-content:center;gap:0.625rem;font-weight:500}
 body .button:after{content:none}
-body .nav-contact,body .lang-toggle,body .menu-button,body .log-tab,body .dropdown{border-radius:4px}
-body .nav-contact{gap:8px}
-body .log-row,body .kim-log .log-row{border-radius:6px}
+body .nav-contact,body .lang-toggle,body .menu-button,body .log-tab,body .dropdown{border-radius:0.25rem}
+body .nav-contact{gap:0.5rem}
+body .log-row,body .kim-log .log-row{border-radius:0.375rem}
 body .log-tab[aria-selected="true"] small{color:#4c575d}
 
 /* team members without a portrait */
 .person-initials{display:flex;align-items:center;justify-content:center;background:#10161b}
-.person-initials span{font-size:64px;font-weight:600;letter-spacing:.02em;color:#3b4850}
+.person-initials span{font-size:4rem;font-weight:600;letter-spacing:.02em;color:#3b4850}
 
 /* ---------- desktop sizes (phone sizes are set by the page's own mobile rules) ---------- */
 @media(min-width:761px){
-  body .nav,body .nav a,body .nav-drop{font-size:15px}
-  body .nav .dropdown a{font-size:14px}
-  body .nav-contact{font-size:14px;padding:12px 18px}
-  body .lang-toggle{font-size:13px}
-  body .subnav{font-size:14px}
+  body .nav,body .nav a,body .nav-drop{font-size:0.9375rem}
+  body .nav .dropdown a{font-size:0.875rem}
+  body .nav-contact{font-size:0.875rem;padding:0.75rem 1.125rem}
+  body .lang-toggle{font-size:0.8125rem}
+  body .subnav{font-size:0.875rem}
 
-  body .button{font-size:15px;padding:16px 26px}
-  body .text-link{font-size:15px;gap:10px}
+  body .button{font-size:0.9375rem;padding:1rem 1.625rem}
+  body .text-link{font-size:0.9375rem;gap:0.625rem}
 
   /* home hero */
-  body .hero-content p{font-size:17px;max-width:470px;color:#c5ced4}
-  body .hero-bottom{font-size:12px}
-  body .hero-caption span,body .hero-caption{font-size:12px}
+  body .hero-content p{font-size:1.0625rem;max-width:29.375rem;color:#c5ced4}
+  body .hero-bottom{font-size:0.75rem}
+  body .hero-caption span,body .hero-caption{font-size:0.75rem}
   body .hero-caption{max-width:none}
-  body .hero-bottom .down .mono{font-size:13px}
+  body .hero-bottom .down .mono{font-size:0.8125rem}
 
   /* section intros */
-  body .section-heading p,body .section-head p{font-size:16px;max-width:420px}
-  body .overview h2{font-size:clamp(30px,3.2vw,48px)}
-  body .overview p{font-size:16px}
-  body .overview-copy p:first-child{font-size:18px;line-height:1.7;color:var(--text-2)}
-  body .capability h3{font-size:26px}
-  body .capability p{font-size:15px;color:var(--text-2)}
+  body .section-heading p,body .section-head p{font-size:1rem;max-width:26.25rem}
+  body .overview h2{font-size:clamp(1.875rem,3.2vw,3rem)}
+  body .overview p{font-size:1rem}
+  body .overview-copy p:first-child{font-size:1.125rem;line-height:1.7;color:var(--text-2)}
+  body .capability h3{font-size:1.625rem}
+  body .capability p{font-size:0.9375rem;color:var(--text-2)}
 
   /* satellite */
-  body .tab{font-size:16px}
-  body .product-panel p{font-size:16px}
-  body .status{font-size:13px}
-  body .specs dt{font-size:13px}
-  body .specs dd small{font-size:13px}
-  body .spec-note{font-size:13px!important}
-  body .render-caption{font-size:13px}
+  body .tab{font-size:1rem}
+  body .product-panel p{font-size:1rem}
+  body .status{font-size:0.8125rem}
+  body .specs dt{font-size:0.8125rem}
+  body .specs dd small{font-size:0.8125rem}
+  body .spec-note{font-size:0.8125rem!important}
+  body .render-caption{font-size:0.8125rem}
 
   /* data flow */
-  body .flow-row h3{font-size:21px}
-  body .flow-row p{font-size:15px;max-width:460px;color:var(--text-2)}
+  body .flow-row h3{font-size:1.3125rem}
+  body .flow-row p{font-size:0.9375rem;max-width:28.75rem;color:var(--text-2)}
 
   /* design software */
-  body .engineering h2{font-size:clamp(32px,3.2vw,48px);line-height:1.25}
-  body .engineering .lede{font-size:16px;max-width:460px;color:var(--text-2)}
-  body .engineering details{max-width:460px}
-  body .engineering summary{font-size:16px}
-  body .engineering details p{font-size:15px;color:var(--text-2)}
+  body .engineering h2{font-size:clamp(2rem,3.2vw,3rem);line-height:1.25}
+  body .engineering .lede{font-size:1rem;max-width:28.75rem;color:var(--text-2)}
+  body .engineering details{max-width:28.75rem}
+  body .engineering summary{font-size:1rem}
+  body .engineering details p{font-size:0.9375rem;color:var(--text-2)}
 
   /* partners */
-  body .partner-card-copy p{font-size:16px}
-  body .mou{font-size:13px}
+  body .partner-card-copy p{font-size:1rem}
+  body .mou{font-size:0.8125rem}
 
   /* people */
-  body .person-role{font-size:15px}
-  body .person-affil{font-size:15px}
-  body .person-bio{font-size:17px}
-  body .person-facts h4{font-size:15px}
-  body .person-facts li{font-size:15px;color:var(--text-2)}
-  body .advisors-head p{font-size:16px}
-  body .advisor .person-role{font-size:14px}
-  body .advisor-title{font-size:14px}
-  body .advisor-bio{font-size:14.5px;color:var(--text-2)}
-  body .advisor-facts h5{font-size:14px}
-  body .advisor-facts li{font-size:14px;color:var(--text-2)}
-  body .kim-log-head h4{font-size:20px}
-  body .log-tag,body .kim-log .log-tag{font-size:13px}
-  body .log-meta,body .kim-log .log-meta{font-size:13px}
-  body .log-main p,body .kim-log .log-main p{font-size:14.5px;color:var(--text-2)}
-  body .log-src,body .kim-log .log-src{font-size:13px;color:#8e9aa3}
-  body .log-tab{font-size:14px;padding:10px 16px}
-  body .log-tab small{font-size:12px}
+  body .person-role{font-size:0.9375rem}
+  body .person-affil{font-size:0.9375rem}
+  body .person-bio{font-size:1.0625rem}
+  body .person-facts h4{font-size:0.9375rem}
+  body .person-facts li{font-size:0.9375rem;color:var(--text-2)}
+  body .advisors-head p{font-size:1rem}
+  body .advisor .person-role{font-size:0.875rem}
+  body .advisor-title{font-size:0.875rem}
+  body .advisor-bio{font-size:0.9062rem;color:var(--text-2)}
+  body .advisor-facts h5{font-size:0.875rem}
+  body .advisor-facts li{font-size:0.875rem;color:var(--text-2)}
+  body .kim-log-head h4{font-size:1.25rem}
+  body .log-tag,body .kim-log .log-tag{font-size:0.8125rem}
+  body .log-meta,body .kim-log .log-meta{font-size:0.8125rem}
+  body .log-main p,body .kim-log .log-main p{font-size:0.9062rem;color:var(--text-2)}
+  body .log-src,body .kim-log .log-src{font-size:0.8125rem;color:#8e9aa3}
+  body .log-tab{font-size:0.875rem;padding:0.625rem 1rem}
+  body .log-tab small{font-size:0.75rem}
 
   /* explore, contact, footer */
-  body .explore-name{font-size:24px}
-  body .explore-desc{font-size:16px;color:var(--text-2)}
-  body .contact p{font-size:17px;max-width:560px;color:var(--text-2)}
-  footer{font-size:13px;line-height:1.8}
+  body .explore-name{font-size:1.5rem}
+  body .explore-desc{font-size:1rem;color:var(--text-2)}
+  body .contact p{font-size:1.0625rem;max-width:35rem;color:var(--text-2)}
+  footer{font-size:0.8125rem;line-height:1.8}
 
   /* detail pages */
-  body .lead{font-size:17px;max-width:600px;color:#c5ced4}
-  body .mission-card p,body .strip p,body .stack-card p{font-size:15px;color:var(--text-2)}
-  body .card strong{font-size:22px}
-  body .card p,body .quote p{font-size:15.5px}
+  body .lead{font-size:1.0625rem;max-width:37.5rem;color:#c5ced4}
+  body .mission-card p,body .strip p,body .stack-card p{font-size:0.9375rem;color:var(--text-2)}
+  body .card strong{font-size:1.375rem}
+  body .card p,body .quote p{font-size:0.9688rem}
   body .band:not(.paper) .card p,body .band:not(.paper) .quote p{color:var(--text-2)}
-  body .stack-card strong{font-size:19px}
-  body .node{font-size:14px}
-  body .core small,body .node small{font-size:12px}
-  body .media-caption{font-size:12px}
+  body .stack-card strong{font-size:1.1875rem}
+  body .node{font-size:0.875rem}
+  body .core small,body .node small{font-size:0.75rem}
+  body .media-caption{font-size:0.75rem}
 }
 @media(min-width:761px){
-  body .internal-note{font-size:13px}
+  body .internal-note{font-size:0.8125rem}
 }
 @media(max-width:760px){
   :root:root .hero h1{letter-spacing:-.045em}
@@ -175,3 +175,20 @@ body .log-tab[aria-selected="true"] small{color:#4c575d}
 /* team: five members */
 @media(min-width:1201px){body .team-grid{grid-template-columns:repeat(5,1fr)}}
 @media(min-width:1051px) and (max-width:1200px){body .team-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- proportional scale ----------
+   All lengths are in rem. On desktop the root size follows the window width
+   (16px at a 1440px-wide window), so position and size keep the same proportion
+   on any monitor. Phones keep the fixed 16px base. */
+@media(min-width:761px){
+  html{font-size:clamp(15px,1.1111vw,40px)}
+  body .hero-content h1{font-size:7.8vw}
+}
+
+/* hero: scroll cue at the bottom right, credit at the bottom left */
+body .hero-bottom{flex-direction:row-reverse}
+body .hero-caption{text-align:left}
+@media(min-width:761px){
+  /* the hero always ends at the bottom of the window, so the scroll cue stays in view */
+  body .hero:has(.hero-content){min-height:38rem}
+}
