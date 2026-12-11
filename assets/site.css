@@ -171,3 +171,7 @@ body .log-tab[aria-selected="true"] small{color:#4c575d}
   :root:root .hero h1{letter-spacing:-.045em}
   .person-initials{display:none}
 }
+
+/* team: five members */
+@media(min-width:1201px){body .team-grid{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:1051px) and (max-width:1200px){body .team-grid{grid-template-columns:repeat(3,1fr)}}
