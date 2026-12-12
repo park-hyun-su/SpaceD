@@ -243,3 +243,19 @@ body :is(.person-photo,.person-initials,.advisor figure,.model-stage,.engineerin
 body :is(.page-visual img,.engineering-frame img){border-radius:0}
 body .page-visual{overflow:visible}
 body .page-visual img{border-radius:var(--r-box)}
+
+/* ---------- Team and advisors: profile, education and career open on hover or click ---------- */
+body .advisor{position:relative}
+body .person-toggle{display:flex;align-items:center;justify-content:space-between;gap:.5rem;width:100%;margin:.25rem 0 0;padding:.6rem .8rem;border:1px solid var(--line);border-radius:var(--r-ctl);background:none;color:var(--text-2);font-size:.8rem;cursor:pointer;text-align:left}
+body .person-toggle i{font-style:normal;color:var(--muted)}
+body .person-toggle i:before{content:"+"}
+body .advisor.open .person-toggle i:before{content:"−"}
+body .person-toggle:hover,body .advisor.open .person-toggle{color:#fff;border-color:rgba(255,255,255,.34)}
+body .person-more{display:none}
+body .advisor.open .person-more{display:block}
+body .person-more .advisor-bio{margin-top:.9rem}
+@media(hover:hover) and (min-width:761px){
+  body .advisor:hover .person-more,body .advisor:focus-within .person-more,body .advisor.open .person-more{display:block;position:absolute;z-index:6;left:-.9rem;right:-.9rem;top:calc(100% + .4rem);padding:.2rem .9rem 1rem;background:#10161a;border:1px solid var(--line);border-radius:var(--r-box);box-shadow:0 1.2rem 2.4rem rgba(0,0,0,.45)}
+  body .advisor:hover .person-toggle{color:#fff;border-color:rgba(255,255,255,.34)}
+  body .advisor:hover .person-more:before{content:"";position:absolute;left:0;right:0;top:-.5rem;height:.5rem}
+}
