@@ -6,8 +6,8 @@
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var phone = window.matchMedia('(max-width: 760px)').matches;
   var c = navigator.connection, lite = still || !!(c && (c.saveData || /2g/.test(c.effectiveType || '')));
-  var earth = ['earth', 'earth2', 'earth3'];
-  var tech = ['station', 'array', 'cygnus', 'cygnus-free', 'dragon', 'iss', 'cubesat', 'stars'];
+  var earth = ['earth', 'earth2', 'earth3', 'earth4', 'earth5', 'earth6'];
+  var tech = ['station', 'array', 'cupola', 'arm', 'cygnus', 'cygnus-earth', 'cygnus-free', 'cygnus-away', 'dragon', 'dragon2', 'iss', 'iss2', 'cubesat', 'stars'];
   function mount(host, list, cls) {
     var cur = -1;
     var v = document.createElement('video');
