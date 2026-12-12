@@ -275,7 +275,7 @@ body .nav .dropdown a[aria-current="page"]{color:#fff;background:rgba(255,255,25
   body .nav .dropdown a:hover small{color:#e6ebef}
   body .nav .dropdown a[aria-current="page"]{background:rgba(255,255,255,.08)}
   body .nav .dropdown a{position:relative;z-index:1}
-  body .menu-sky{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  body .menu-sky{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;object-fit:cover;object-position:50% 100%}
 }
 @media(max-width:760px){body .menu-sky{display:none}}
 @keyframes dd-in{from{opacity:0;transform:translateY(-.35rem)}to{opacity:1;transform:none}}
