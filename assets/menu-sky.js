@@ -5,10 +5,11 @@
 (function () {
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var phone = window.matchMedia('(max-width: 760px)').matches;
+  var c = navigator.connection, lite = still || !!(c && (c.saveData || /2g/.test(c.effectiveType || '')));
   var earth = ['earth', 'earth2', 'earth3'];
   var tech = ['station', 'array', 'cygnus', 'cygnus-free', 'dragon', 'iss', 'cubesat', 'stars'];
   function mount(host, list, cls) {
-    var cur = -1, shown = false;
+    var cur = -1;
     var v = document.createElement('video');
     v.className = cls;
     v.muted = true; v.loop = true; v.playsInline = true;
@@ -23,14 +24,13 @@
       v.poster = '/assets/media/menu-sky-' + list[n] + '.jpg';
       v.src = '/assets/media/menu-sky-' + list[n] + '.mp4';
     }
-    pick();
     return { el: v, start: function () {
-      if (!('IntersectionObserver' in window)) return;
-      new IntersectionObserver(function (e) {          /* play only while it is on screen */
+      if (!('IntersectionObserver' in window)) { pick(); return; }
+      new IntersectionObserver(function (e) {          /* nothing is downloaded until the menu is opened */
         if (e[0].isIntersecting) {
-          if (shown) pick();
-          shown = true;
-          if (!still) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          pick();
+          if (lite) { v.removeAttribute('src'); return; }   /* data saver or reduced motion: still picture only */
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
         } else v.pause();
       }).observe(v);
     } };
