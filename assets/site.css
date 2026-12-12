@@ -266,13 +266,34 @@ body .nav-drop span{font-size:.72em;margin-left:.1rem}
 body .nav-group.current .nav-drop,body .nav a[aria-current="page"]{opacity:1}
 body .nav .dropdown a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.06)}
 @media(min-width:761px){
-  body .nav .dropdown{padding:.4rem;min-width:13.5rem}
-  body .nav .dropdown a{padding:.7rem .9rem}
+  body .nav .dropdown{left:-1.4rem;top:calc(100% + 1.1rem);min-width:22rem;padding:.55rem;gap:.1rem;background:rgba(16,20,24,.84);-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);border:1px solid rgba(255,255,255,.1);border-radius:1.15rem;box-shadow:0 1.6rem 3.2rem rgba(0,0,0,.42);animation:dd-in .2s cubic-bezier(.2,.7,.2,1)}
+  body header.scrolled .nav .dropdown{top:calc(100% + .8rem)}
+  body .nav .dropdown a{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.22rem;padding:.8rem .95rem;border-radius:.6rem;transition:background .15s}
+  body .nav .dropdown a>span{font-size:1rem;font-weight:500;letter-spacing:-.015em;color:#fff}
+  body .nav .dropdown a small{font-size:.8rem;line-height:1.4;color:var(--muted);white-space:normal;transition:color .15s}
+  body .nav .dropdown a:hover{background:rgba(255,255,255,.07)}
+  body .nav .dropdown a:hover small{color:#d5dce1}
+  body .nav .dropdown a[aria-current="page"]{background:rgba(255,255,255,.05)}
 }
+@keyframes dd-in{from{opacity:0;transform:translateY(-.35rem)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){body .nav .dropdown{animation:none}}
 @media(max-width:760px){
   body .nav{max-height:calc(100svh - 100%);overflow-y:auto}
   body .nav-drop{opacity:.6;font-size:.8rem;padding-bottom:.3rem;cursor:default}
   body .nav-drop span{display:none}
+  body .nav .dropdown a small{display:none}
 }
 body .nav-drop span{font-size:0;width:.42rem;height:.42rem;margin:-.22rem 0 0 .4rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .2s,margin .2s}
 body .nav-group:hover .nav-drop span,body .nav-group.open .nav-drop span{transform:rotate(225deg);margin-top:.22rem}
+@media(max-width:760px){
+  /* phone menu: one calm list, group names as small labels */
+  body .nav{padding:.6rem 1.5rem 1.4rem;background:rgba(10,13,16,.9);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+  body .nav-drop{margin-top:1rem;padding:0 0 .35rem;font-size:.78rem;opacity:1;color:var(--muted)}
+  body .nav .dropdown{padding:0 0 .3rem}
+  body .nav .dropdown a,body .nav>a{padding:.62rem 0;font-size:1.12rem;font-weight:500;letter-spacing:-.015em;opacity:1;color:#eef1f3;background:none;border-radius:0}
+  body .nav .dropdown a[aria-current="page"],body .nav>a[aria-current="page"]{color:#fff;background:none}
+  body .nav .dropdown a[aria-current="page"]>span:after{content:"";display:inline-block;width:.34rem;height:.34rem;margin-left:.5rem;border-radius:50%;background:var(--brand);vertical-align:middle}
+  body .nav>a:not(.nav-mobile-contact){border-top:1px solid var(--line);margin-top:.5rem;padding-top:1rem}
+  body .nav>a:not(.nav-mobile-contact)+a:not(.nav-mobile-contact){border-top:0;margin-top:0;padding-top:.62rem}
+  body .nav .nav-mobile-contact{margin-top:.7rem;padding-top:1rem;font-size:1rem;color:var(--text-2)}
+}
