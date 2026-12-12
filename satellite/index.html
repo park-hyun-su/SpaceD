@@ -82,4 +82,4 @@ const plMore=document.getElementById('people-log-more');if(plMore){const plRows=
 (()=>{const r=document.documentElement;let s='en';try{s=sessionStorage.getItem('spaced-lang')||'en'}catch(e){}r.lang=s==='ko'?'ko':'en';document.querySelector('.lang-toggle')?.addEventListener('click',()=>{r.lang=r.lang==='en'?'ko':'en';try{sessionStorage.setItem('spaced-lang',r.lang)}catch(e){}const m=document.querySelector('.menu-button');if(m){const o=m.getAttribute('aria-expanded')==='true';m.textContent=o?(r.lang==='en'?'Close ×':(document.documentElement.lang==='en'?'Close ×':'닫기 ×')):(r.lang==='en'?'Menu ☰':(document.documentElement.lang==='en'?'Menu ☰':'메뉴 ☰'))}});})();
 (()=>{const vids=[...document.querySelectorAll('video[autoplay]')];const still=matchMedia('(prefers-reduced-motion: reduce)').matches;vids.forEach(v=>{v.muted=true;if(still){v.removeAttribute('autoplay');v.pause();return;}if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const p=v.play();p&&p.catch(()=>{});}else v.pause();}),{rootMargin:'120px'}).observe(v);}});})();
 </script>
-</body></html>
+<script defer src="/assets/menu-sky.js"></script></body></html>
