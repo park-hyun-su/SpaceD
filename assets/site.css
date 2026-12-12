@@ -279,7 +279,7 @@ body .nav .dropdown a[aria-current="page"]{color:#fff;background:rgba(255,255,25
   body #menu-tech .menu-sky{-webkit-mask-image:linear-gradient(#0000,#000 12%);mask-image:linear-gradient(#0000,#000 12%)}
   body .nav #menu-company{padding-bottom:15rem}
 }
-@media(max-width:760px){body .menu-sky{display:none}}
+@media(max-width:760px){body .nav .menu-sky-m{display:block;width:calc(100% + 3rem);max-width:none;height:auto;margin:1.4rem -1.5rem -1.4rem;pointer-events:none;-webkit-mask-image:linear-gradient(#0000,#000 16%);mask-image:linear-gradient(#0000,#000 16%)}}
 @keyframes dd-in{from{opacity:0;transform:translateY(-.35rem)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){body .nav .dropdown{animation:none}}
 @media(max-width:760px){

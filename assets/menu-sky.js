@@ -1,17 +1,16 @@
 /* Submenu backdrop: footage taken in orbit, from NASA's public video library.
-   menu-company: the Earth below the International Space Station.
-   menu-tech: one of several clips, picked at random each time the panel opens:
-   station modules with a docked spacecraft, a station solar array, a Cygnus cargo spacecraft on the robotic arm,
-   CubeSats leaving the station's deployer. */
+   Company: the Earth seen from the International Space Station.
+   Technology: spacecraft and station hardware in orbit.
+   A clip is picked at random each time a panel (or, on phones, the menu) opens. */
 (function () {
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var clips = { 'menu-company': ['earth'], 'menu-tech': ['station', 'array', 'cygnus', 'cubesat'] };
-  var panels = document.querySelectorAll('.nav .dropdown');
-  for (var i = 0; i < panels.length; i++) (function (panel) {
-    var list = clips[panel.id], cur = -1;
-    if (!list) return;
+  var phone = window.matchMedia('(max-width: 760px)').matches;
+  var earth = ['earth', 'earth2', 'earth3'];
+  var tech = ['station', 'array', 'cygnus', 'cygnus-free', 'dragon', 'iss', 'cubesat', 'stars'];
+  function mount(host, list, cls) {
+    var cur = -1, shown = false;
     var v = document.createElement('video');
-    v.className = 'menu-sky';
+    v.className = cls;
     v.muted = true; v.loop = true; v.playsInline = true;
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
     v.tabIndex = -1;
@@ -25,15 +24,29 @@
       v.src = '/assets/media/menu-sky-' + list[n] + '.mp4';
     }
     pick();
-    panel.insertBefore(v, panel.firstChild);
-    if (!('IntersectionObserver' in window)) return;
-    var shown = false;
-    new IntersectionObserver(function (e) {          /* play only while the panel is shown */
-      if (e[0].isIntersecting) {
-        if (shown) pick();
-        shown = true;
-        if (!still) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-      } else v.pause();
-    }).observe(v);
-  })(panels[i]);
+    return { el: v, start: function () {
+      if (!('IntersectionObserver' in window)) return;
+      new IntersectionObserver(function (e) {          /* play only while it is on screen */
+        if (e[0].isIntersecting) {
+          if (shown) pick();
+          shown = true;
+          if (!still) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        } else v.pause();
+      }).observe(v);
+    } };
+  }
+  if (phone) {                                        /* phones: one clip below the list */
+    var nav = document.querySelector('.nav');
+    if (!nav) return;
+    var m = mount(nav, earth.concat(tech), 'menu-sky menu-sky-m');
+    nav.appendChild(m.el); m.start();
+    return;
+  }
+  var panels = document.querySelectorAll('.nav .dropdown');
+  for (var i = 0; i < panels.length; i++) {
+    var list = panels[i].id === 'menu-company' ? earth : panels[i].id === 'menu-tech' ? tech : null;
+    if (!list) continue;
+    var d = mount(panels[i], list, 'menu-sky');
+    panels[i].insertBefore(d.el, panels[i].firstChild); d.start();
+  }
 })();
