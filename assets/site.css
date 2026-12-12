@@ -229,3 +229,17 @@ body .page-visual figcaption{margin-top:.8rem;font-size:.82rem;line-height:1.6;c
 body .contact-mail{margin:1.1rem 0 0;font-size:1rem}
 body .contact-mail a{color:inherit;border-bottom:1px solid var(--line);padding-bottom:.15rem}
 body .contact-mail a:hover{border-bottom-color:var(--brand)}
+
+/* ---------- One corner curvature across the site ----------
+   Two sizes from one family: boxes (pictures, panels, menus) and controls (buttons, tabs, toggles).
+   Both are in rem, so they keep the same proportion on every screen. A control inside a box uses
+   the box radius minus the gap, so the inner and outer curves stay concentric. */
+:root{--r-box:1rem;--r-ctl:.625rem;--r-in:.375rem}
+body :is(.button,.nav-contact,.lang-toggle,.menu-button,.log-tab,.skip,.status,.tab-chip){border-radius:var(--r-ctl)}
+body .lang-toggle :is(button,a,span){border-radius:var(--r-in)}
+body :is(.dropdown,dialog,.mobile-menu){border-radius:var(--r-box)}
+body .dropdown a{border-radius:var(--r-ctl)}
+body :is(.person-photo,.person-initials,.advisor figure,.model-stage,.engineering-frame,.evidence-item figure,.media-card,.node,.log-row,.kim-log .log-row,.page-visual){border-radius:var(--r-box);overflow:hidden}
+body :is(.page-visual img,.engineering-frame img){border-radius:0}
+body .page-visual{overflow:visible}
+body .page-visual img{border-radius:var(--r-box)}
