@@ -259,3 +259,20 @@ body .person-more .advisor-bio{margin-top:.9rem}
   body .advisor:hover .person-toggle{color:#fff;border-color:rgba(255,255,255,.34)}
   body .advisor:hover .person-more:before{content:"";position:absolute;left:0;right:0;top:-.5rem;height:.5rem}
 }
+
+/* ---------- Main menu: two groups (Company, Technology) that list every page ---------- */
+body .nav-drop b{font:inherit;letter-spacing:inherit}
+body .nav-drop span{font-size:.72em;margin-left:.1rem}
+body .nav-group.current .nav-drop,body .nav a[aria-current="page"]{opacity:1}
+body .nav .dropdown a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.06)}
+@media(min-width:761px){
+  body .nav .dropdown{padding:.4rem;min-width:13.5rem}
+  body .nav .dropdown a{padding:.7rem .9rem}
+}
+@media(max-width:760px){
+  body .nav{max-height:calc(100svh - 100%);overflow-y:auto}
+  body .nav-drop{opacity:.6;font-size:.8rem;padding-bottom:.3rem;cursor:default}
+  body .nav-drop span{display:none}
+}
+body .nav-drop span{font-size:0;width:.42rem;height:.42rem;margin:-.22rem 0 0 .4rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .2s,margin .2s}
+body .nav-group:hover .nav-drop span,body .nav-group.open .nav-drop span{transform:rotate(225deg);margin-top:.22rem}
