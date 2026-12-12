@@ -38,7 +38,7 @@
   if (phone) {                                        /* phones: one clip below the list */
     var nav = document.querySelector('.nav');
     if (!nav) return;
-    var m = mount(nav, earth.concat(tech), 'menu-sky menu-sky-m');
+    var m = mount(nav, ['earth', 'iss', 'cygnus'], 'menu-sky menu-sky-m');   /* a short list keeps mobile data low */
     nav.appendChild(m.el); m.start();
     return;
   }
