@@ -266,7 +266,7 @@ body .nav-drop span{font-size:.72em;margin-left:.1rem}
 body .nav-group.current .nav-drop,body .nav a[aria-current="page"]{opacity:1}
 body .nav .dropdown a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.06)}
 @media(min-width:761px){
-  body .nav .dropdown{left:-1.4rem;top:calc(100% + 1.1rem);min-width:22rem;padding:.55rem;gap:.1rem;background:#04060a;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(255,255,255,.14);border-radius:1.15rem;box-shadow:0 .5rem 1.4rem rgba(0,0,0,.35);overflow:hidden;padding-bottom:4.6rem;animation:dd-in .2s cubic-bezier(.2,.7,.2,1)}
+  body .nav .dropdown{left:-1.4rem;top:calc(100% + 1.1rem);min-width:22rem;padding:.55rem;gap:.1rem;background:#000;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(255,255,255,.14);border-radius:1.15rem;box-shadow:0 .5rem 1.4rem rgba(0,0,0,.35);overflow:hidden;padding-bottom:13.5rem;animation:dd-in .2s cubic-bezier(.2,.7,.2,1)}
   body header.scrolled .nav .dropdown{top:calc(100% + .8rem)}
   body .nav .dropdown a{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.22rem;padding:.8rem .95rem;border-radius:.6rem;transition:background .15s}
   body .nav .dropdown a>span{font-size:1rem;font-weight:500;letter-spacing:-.015em;color:#fff}
@@ -275,7 +275,9 @@ body .nav .dropdown a[aria-current="page"]{color:#fff;background:rgba(255,255,25
   body .nav .dropdown a:hover small{color:#e6ebef}
   body .nav .dropdown a[aria-current="page"]{background:rgba(255,255,255,.08)}
   body .nav .dropdown a{position:relative;z-index:1}
-  body .menu-sky{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;object-fit:cover;object-position:50% 100%}
+  body .menu-sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;z-index:0;pointer-events:none}
+  body #menu-tech .menu-sky{-webkit-mask-image:linear-gradient(#0000,#000 12%);mask-image:linear-gradient(#0000,#000 12%)}
+  body .nav #menu-company{padding-bottom:15rem}
 }
 @media(max-width:760px){body .menu-sky{display:none}}
 @keyframes dd-in{from{opacity:0;transform:translateY(-.35rem)}to{opacity:1;transform:none}}

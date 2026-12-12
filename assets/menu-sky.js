@@ -1,9 +1,8 @@
-/* Submenu backdrop: time-lapse footage taken by International Space Station crews (NASA Crew Earth Observations).
-   menu-company: stars and the Milky Way over the Atlantic, 24 June 2012.
-   menu-tech: the Milky Way, storms and sunrise over Africa, 29 December 2011. */
+/* Submenu backdrop: footage taken from the International Space Station (NASA, 4K Earth Views, 2021).
+   menu-company: the Earth below the station. menu-tech: a station solar array over the Earth. */
 (function () {
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var clips = { 'menu-company': 'atlantic', 'menu-tech': 'africa' };
+  var clips = { 'menu-company': 'earth', 'menu-tech': 'array' };
   var panels = document.querySelectorAll('.nav .dropdown');
   for (var i = 0; i < panels.length; i++) (function (panel) {
     var name = clips[panel.id];
